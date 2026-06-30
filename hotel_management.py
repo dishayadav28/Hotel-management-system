@@ -1,11 +1,13 @@
 import os
 import platform
 import mysql.connector
+import getpass
 import datetime
 global z
 global p
 #mysql connection
-mydb = mysql.connector.connect(user='root', password='kv1234',host='localhost',
+db_password = getpass.getpass("Enter MySQL password: ")
+mydb = mysql.connector.connect(user='root', password=db_password, host='localhost',
  database='hotel')
 mycursor=mydb.cursor()
 
